@@ -1,0 +1,8 @@
+version: 2
+
+models:
+  - name: fct_bookings_summary
+    description: Daily booking count and revenue, from stg_bookings.
+    columns:
+      - name: booking_date
+        tests: [not_null]

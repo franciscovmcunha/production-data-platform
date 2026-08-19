@@ -1,0 +1,15 @@
+version: 2
+
+sources:
+  - name: raw
+    tables:
+      - name: bookings
+
+models:
+  - name: stg_bookings
+    description: Typed bookings loaded by src/pipeline/load.py.
+    columns:
+      - name: booking_id
+        tests: [unique, not_null]
+      - name: amount
+        tests: [not_null]
