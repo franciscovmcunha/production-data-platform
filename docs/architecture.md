@@ -2,10 +2,10 @@
 
 ## The pipeline, deliberately small
 
-```
-data/raw/ (CSV)  →  src/pipeline/extract.py  →  src/pipeline/load.py  →  PostgreSQL
-                                                                              │
-                                                                     dbt (models/staging → models/marts)
+```mermaid
+flowchart LR
+    csv[("bookings CSV")] --> extract["extract.py"] --> load["load.py"] --> pg[("PostgreSQL<br/>raw.bookings")]
+    pg --> stg[stg_bookings] --> mart[fct_bookings_summary]
 ```
 
 `src/pipeline/run.py` is the single entry point that calls extract → load in order,
