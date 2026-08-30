@@ -1,0 +1,20 @@
+# Copy this to `profiles.yml` in the repo root (gitignored) and run dbt
+# with DBT_PROFILES_DIR=. — or copy it to ~/.dbt/profiles.yml, dbt's
+# default lookup location. See README.md, "Running this project".
+#
+# Schema is left as `raw` implicitly: the `raw` source in
+# models/staging/schema.yml resolves to a Postgres schema of the same name
+# by default — the exact schema src/pipeline/load.py creates its table in.
+
+production_pipeline:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: "{{ env_var('DBT_HOST', 'localhost') }}"
+      user: "{{ env_var('DBT_USER', 'pipeline') }}"
+      password: "{{ env_var('DBT_PASSWORD', 'pipeline') }}"
+      port: "{{ env_var('DBT_PORT', '5432') | as_number }}"
+      dbname: "{{ env_var('DBT_DBNAME', 'production_pipeline') }}"
+      schema: public
+      threads: 4

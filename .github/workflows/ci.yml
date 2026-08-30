@@ -43,9 +43,27 @@ jobs:
         env:
           DATABASE_URL: postgresql://pipeline:pipeline@localhost:5432/production_pipeline
 
-      - name: dbt test
+      - name: Write CI dbt profile
+        run: |
+          cat > profiles.yml <<'EOF'
+          production_pipeline:
+            target: ci
+            outputs:
+              ci:
+                type: postgres
+                host: localhost
+                user: pipeline
+                password: pipeline
+                port: 5432
+                dbname: production_pipeline
+                schema: public
+                threads: 4
+          EOF
+
+      - name: dbt build
         run: |
           dbt deps
+          dbt run
           dbt test
         env:
           DBT_PROFILES_DIR: .

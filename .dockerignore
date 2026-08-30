@@ -1,0 +1,18 @@
+# Never bake real data into the image — the Dockerfile's `COPY . .` would
+# otherwise happily include it. data/sample/ (synthetic) still gets copied.
+data/raw/*
+!data/raw/.gitkeep
+
+.git/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+target/
+dbt_packages/
+logs/
+profiles.yml
+.env
